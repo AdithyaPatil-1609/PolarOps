@@ -1,0 +1,28 @@
+digraph A { rankdir=TB;
+    graph [fontname="Helvetica", bgcolor=white, pad=0.3, newrank=true, nodesep=0.35, ranksep=0.32, splines=ortho];
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#e0f2fe", color="#0369a1", width=2.2, height=0.42];
+  edge [color="#334155", arrowsize=0.7, fontname="Helvetica", fontsize=9, fontcolor="#0f172a"];
+
+  start [shape=circle, style=filled, fillcolor=black, label="", width=0.25, height=0.25];
+  end [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.2, height=0.2];
+  node [];
+  subgraph cluster_lo { label="Logistics Officer"; style="rounded"; color="#1e3a5c"; fontname="Helvetica-Bold";
+    start; a1 [label="Register shipment (Draft)"]; a2 [label="Add packages &\nlink to inventory items"]; a3 [label="Generate cargo manifest"];
+    d1 [shape=diamond, label="Manifest\ngenerated?", fillcolor="#fef3c7", color="#b45309", width=1.5, height=0.8];
+    a4 [label="Dispatch shipment"]; a5 [label="Record transit stage\n(port → hub → vessel)"];
+    d2 [shape=diamond, label="Delay?", fillcolor="#fef3c7", color="#b45309", width=1.2, height=0.7];
+    a6 [label="Mark Delayed &\nnotify station"]; }
+  subgraph cluster_sm { label="Station Manager"; style="rounded"; color="#1e3a5c"; fontname="Helvetica-Bold";
+    b1 [label="Shipment arrives\nat station"]; b2 [label="Verify packages\nagainst manifest"];
+    d3 [shape=diamond, label="Packages\nOK?", fillcolor="#fef3c7", color="#b45309", width=1.4, height=0.8];
+    b3 [label="Record damaged /\nmissing packages"]; b4 [label="Confirm receipt"]; }
+  subgraph cluster_sys { label="PolarOps System"; style="rounded"; color="#1e3a5c"; fontname="Helvetica-Bold";
+    c1 [label="Add quantities to inventory\n& log stock transactions"];
+    d4 [shape=diamond, label="Item at or\nbelow minimum?", fillcolor="#fef3c7", color="#b45309", width=1.8, height=0.9];
+    c2 [label="Generate low-stock alert"]; c3 [label="Mark shipment Received\n& write audit log"]; end; }
+  { rank=same; start; b1; c1; }
+  start -> a1 -> a2 -> a3 -> d1; d1 -> a2 [xlabel="No"]; d1 -> a4 [xlabel="Yes"]; a4 -> a5 -> d2;
+  d2 -> a6 [xlabel="Yes"]; a6 -> a5 [constraint=false]; d2 -> b1 [xlabel="No (arrived)", constraint=false];
+  b1 -> b2 -> d3; d3 -> b3 [xlabel="No"]; d3 -> b4 [xlabel="Yes"]; b3 -> b4;
+  b4 -> c1 [constraint=false]; c1 -> d4; d4 -> c2 [xlabel="Yes"]; d4 -> c3 [xlabel="No"]; c2 -> c3; c3 -> end;
+}
