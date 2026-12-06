@@ -1,67 +1,65 @@
-# PolarOps — Smart Polar Expedition Logistics & Asset Management System
+# PolarOps — Polar expeditions, supplied and safe
 
 OOM Mini Project · B.M.S. College of Engineering · Dept. of CSE · 2026-2027
-Problem statement: **SIH26062 — Integrated Polar Expedition Logistics and Asset Management System** (MoES / NCPOR)
+Based on Smart India Hackathon problem **SIH26062 — Integrated Polar Expedition Logistics and Asset Management System** (Ministry of Earth Sciences / NCPOR)
 
-**Team:** Adithya Patil (1WA24CS016), Adithya Jayakumar (1WA24CS015)
-**Guide:** Dr. Pavithra M N
+**Team:** Adithya Patil (1WA24CS016), Adithya Jayakumar (1WA24CS015) · **Guide:** Dr. Pavithra M N
 
-PolarOps is a web-based command centre for polar research expeditions. It brings expedition planning, cargo tracking, station inventory, asset management, personnel movement / check-ins and emergency response into one connected system.
+PolarOps keeps Indian polar research expeditions supplied and safe. It puts trips, shipments, station supplies, equipment and safety check-ins in one simple place, so that:
 
-> All data in this prototype is **simulated sample data**. Positions are simulated coordinates. Nothing here is connected to real GPS, satellite or NCPOR systems.
+- unloading a shipment **updates station stock automatically**,
+- low stock **raises a warning** before it runs out,
+- broken equipment **cannot be sent out**,
+- a missed check-in **becomes an emergency with help assigned**.
 
-## Run it
+> All names, numbers and places in this project are **made-up sample data**. Nothing is connected to real NCPOR systems or real GPS.
 
-No installation or build step. Open `index.html` in Chrome, Edge, Firefox or Safari.
+## Open the website
 
-1. Type any user ID, a password of 4+ characters, and pick a role.
-2. Each role sees only its own modules (role-based access control).
+No installation. Open **`index.html`** in any browser (Chrome, Edge, Safari, Firefox).
 
-Shortcut for demos: `index.html#role=admin&view=cargo` opens a role and screen directly.
-To restore the original sample data: **Administration → Reset demo data**.
+Press **▶ Watch demo** for a 3-minute guided story (14 steps). It plans a trip, ships supplies from Goa to Bharati Station, updates stock, warns about low food, blocks a broken vehicle, catches a missed check-in and sends help. Tick **Auto-play** to let it run by itself.
 
-## Modules
-
-| Module | What it does |
+| Page | What it shows |
 |---|---|
-| Dashboard | Active expeditions, personnel, emergencies, low stock, fuel, vehicles, pending cargo, map and "Action required" list |
-| Expeditions | Create (auto-generated unique ID, date validation), assign team, Planned → Approved → Active → Completed / Cancelled |
-| Cargo Tracking | Register shipment, add packages, generate manifest, advance stages Goa → Cape Town → station, mark delays, tracking timeline |
-| Inventory | Stock per station, minimum levels, receive / issue transactions, low-stock alerts |
-| Assets | Asset register, assign / release, maintenance, repair history |
-| Personnel | Field movements, check-ins, overdue detection, raise missed-check-in incident |
-| Map View | Antarctica map with stations, field teams, overdue teams and incidents |
-| Emergency Centre | Report → Acknowledge → Assign responder & asset → In progress → Resolved → Closed, with activity timeline |
-| Reports | Consumption, asset availability, cargo, incidents, expeditions |
-| Administration | Users, role-permission matrix, audit log |
+| Stations | People at each station and how many days of food, water and fuel are left |
+| Trips | Expeditions with station, dates, team and status |
+| Shipments | The journey: Packed in Goa → Cape Town → On the ship → At the station → Unloaded |
+| Supplies | Stock with safe minimums and warnings |
+| Equipment | Ready / In use / Being repaired. Only Ready items can be sent out |
+| Check-ins | People outside the station and alarms for missed check-ins |
+| Emergencies | Help requests: Reported → Seen → Help on the way → Solved |
+
+Use **Reset sample data** at the bottom of the page to start fresh.
+
+## What is in this repository
+
+```
+index.html, assets/          Simple public website with the guided demo (start here)
+command-centre/              Detailed role-based prototype used for the report's UI chapter
+docs/
+  PolarOps Project Explanation.pdf   Why we built it, SIH26062, every diagram explained, SDGs, customers
+  PolarOps OOM Mini Project Report   The submitted report (.docx and .pdf)
+  diagrams/                  UML diagrams (StarUML style)
+  diagram-source/            Code that draws the diagrams
+  screenshots/               Command-centre screenshots
+  website-screenshots/       Simple website and demo screenshots
+```
 
 ## Business rules implemented
 
-- Every expedition, shipment, package and asset gets a unique ID.
-- A shipment cannot be dispatched without a cargo manifest.
-- **Confirming cargo receipt automatically adds the quantities to station inventory** and logs stock transactions.
-- A low-stock alert is raised when quantity reaches or falls below the minimum.
-- Assets that are under maintenance or damaged cannot be assigned.
-- A field movement becomes Overdue when no check-in arrives within its interval or the return time passes.
-- Incidents follow a fixed state machine; closing an incident releases its assigned assets.
-- Important actions are written to the audit log.
+1. Every trip, shipment, package and piece of equipment has a unique ID.
+2. A shipment cannot leave without a packing list (manifest).
+3. Unloading a shipment adds its contents to the station's stock automatically.
+4. A warning is raised when stock reaches its safe minimum.
+5. Equipment under repair cannot be sent out.
+6. A missed check-in raises an alarm, and the emergency can be tracked to "Solved".
+7. Closing an emergency frees the vehicle it used.
 
-## Try the key integration
+## Sustainable Development Goals
 
-1. Sign in as **Station Manager** → **Cargo Tracking** → select `SHP-26-0138` → **Verify & receive**.
-2. Open **Inventory**: diesel and drinking water have increased, with new stock transactions.
-3. Sign in as **Logistics Officer** and try **Advance stage** on a Draft shipment without a manifest: it is blocked.
+Primary: **SDG 13 Climate Action** (supports polar climate research). Supporting: SDG 9 (research infrastructure), SDG 14 (ocean research), SDG 8 target 8.8 (safe working conditions).
 
-## Project structure
+## Future scope
 
-```
-index.html        app shell and login
-css/styles.css    dark navy / icy-blue mission-control theme
-js/data.js        simulated seed data (mirrors the class diagram)
-js/app.js         views, role permissions and business rules
-docs/             report (Word), UML diagram images and their source files
-```
-
-## Planned full-stack design (future scope)
-
-React + TypeScript front end, Node.js/Express REST API, PostgreSQL with Prisma, Leaflet/OpenStreetMap maps, offline check-in queue. Real GPS / satellite, IoT sensors and forecasting are future enhancements and are not part of this prototype.
+Real server and database, offline check-ins that sync later, GPS / satellite trackers for field teams, weather data, and supply forecasting.

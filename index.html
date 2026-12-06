@@ -3,96 +3,64 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PolarOps · Polar Expedition Logistics & Asset Management</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <title>PolarOps · Keeping polar expeditions supplied and safe</title>
+  <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
-  <!-- LOGIN SCREEN -->
-  <section id="login-screen" class="login">
-    <div class="login-aurora"></div>
-    <div class="login-card">
-      <div class="brand brand-lg">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-          <polygon points="20,3 37,33 3,33" fill="none" stroke="currentColor" stroke-width="2.5"/>
-          <polygon points="20,14 29,30 11,30" fill="currentColor" opacity=".35"/>
-        </svg>
-        <div>
-          <div class="brand-name">PolarOps</div>
-          <div class="brand-sub">Smart Polar Expedition Logistics &amp; Asset Management</div>
-        </div>
-      </div>
-      <form id="login-form" autocomplete="off">
-        <label>User ID
-          <input id="login-user" type="text" placeholder="e.g. coordinator@polarops" required />
-        </label>
-        <label>Password
-          <input id="login-pass" type="password" placeholder="••••••••" required />
-        </label>
-        <label>Sign in as
-          <select id="login-role">
-            <option value="admin">System Administrator</option>
-            <option value="coordinator">Expedition Coordinator</option>
-            <option value="logistics">Logistics Officer</option>
-            <option value="station">Station Manager</option>
-            <option value="researcher">Researcher / Field Member</option>
-            <option value="emergency">Emergency Coordinator</option>
-          </select>
-        </label>
-        <button type="submit" class="btn btn-primary btn-block">Sign in to Command Centre</button>
-        <p class="login-note">Prototype build · all data shown is simulated sample data (SIH26062)</p>
-      </form>
+  <header class="top">
+    <div class="brand" data-go="home">
+      <span class="logo" aria-hidden="true">▲</span>
+      <span><b>PolarOps</b><small>Polar expeditions, supplied and safe</small></span>
     </div>
-  </section>
+    <nav id="tabs" aria-label="Main sections">
+      <button data-go="home">Home</button>
+      <button data-go="overview">Stations</button>
+      <button data-go="trips">Trips</button>
+      <button data-go="shipments">Shipments</button>
+      <button data-go="supplies">Supplies</button>
+      <button data-go="equipment">Equipment</button>
+      <button data-go="people">Check-ins</button>
+      <button data-go="help">Emergencies</button>
+    </nav>
+    <div class="top-right">
+      <div class="clock"><small>Station time</small><b id="clock">—</b></div>
+      <button class="alert-pill" id="alert-pill" data-go="overview" title="Things that need attention">
+        <span id="alert-count">0</span> need attention
+      </button>
+      <button class="btn demo-btn" id="demo-start">▶ Watch demo</button>
+    </div>
+  </header>
 
-  <!-- APP SHELL -->
-  <div id="app" class="app hidden">
-    <aside class="sidebar">
-      <div class="brand">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-          <polygon points="20,3 37,33 3,33" fill="none" stroke="currentColor" stroke-width="2.5"/>
-          <polygon points="20,14 29,30 11,30" fill="currentColor" opacity=".35"/>
-        </svg>
-        <div>
-          <div class="brand-name">PolarOps</div>
-          <div class="brand-sub">Command Centre</div>
-        </div>
-      </div>
-      <nav id="nav"></nav>
-      <div class="sidebar-foot">
-        <div class="user-chip">
-          <div class="avatar" id="user-avatar">A</div>
-          <div>
-            <div id="user-name" class="user-name">User</div>
-            <div id="user-role" class="user-role">Role</div>
-          </div>
-        </div>
-        <button id="logout" class="btn btn-ghost btn-block">Sign out</button>
-      </div>
-    </aside>
+  <main id="view"></main>
 
-    <main class="main">
-      <header class="topbar">
-        <div>
-          <h1 id="page-title">Dashboard</h1>
-          <div id="page-sub" class="page-sub"></div>
-        </div>
-        <div class="topbar-right">
-          <div class="clock" id="clock"></div>
-          <button id="bell" class="bell" title="Notifications">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5-6.71V3a2 2 0 1 0-4 0v1.29A7 7 0 0 0 5 11v5l-2 2v1h18v-1Z" fill="currentColor"/></svg>
-            <span id="bell-count" class="bell-count">0</span>
-          </button>
-        </div>
-      </header>
-      <div id="notif-panel" class="notif-panel hidden"></div>
-      <section id="view" class="view"></section>
-    </main>
-  </div>
+  <footer class="foot">
+    PolarOps prototype · OOM Mini Project, B.M.S. College of Engineering · Based on Smart India Hackathon problem SIH26062 (Ministry of Earth Sciences / NCPOR).
+    <b>All names, numbers and places shown are made-up sample data.</b>
+    <button class="link" id="reset">Reset sample data</button>
+  </footer>
+
+  <!-- Guided demo panel -->
+  <aside id="demo" class="demo hidden" aria-live="polite">
+    <div class="demo-head">
+      <span id="demo-step">Step 1 of 1</span>
+      <button class="x" id="demo-exit" title="Close demo">✕</button>
+    </div>
+    <div class="demo-bar"><span id="demo-progress"></span></div>
+    <h3 id="demo-title">Title</h3>
+    <p id="demo-text">Text</p>
+    <div class="behind"><b>What PolarOps does behind the scenes</b><span id="demo-behind"></span></div>
+    <div class="demo-actions">
+      <button class="btn ghost" id="demo-back">← Back</button>
+      <label class="auto"><input type="checkbox" id="demo-auto" /> Auto-play</label>
+      <button class="btn" id="demo-next">Next →</button>
+    </div>
+  </aside>
 
   <div id="modal" class="modal hidden"><div class="modal-card" id="modal-card"></div></div>
   <div id="toast" class="toast hidden"></div>
 
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/demo.js"></script>
 </body>
 </html>
